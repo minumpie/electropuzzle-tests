@@ -1,2 +1,4 @@
-requests
-pytest
+# python==3.9.6
+pytest==7.4.0
+requests==2.31.0
+xgboost==2.1.0
