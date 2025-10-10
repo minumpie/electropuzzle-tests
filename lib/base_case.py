@@ -2,6 +2,7 @@ import json
 
 from requests import Response
 
+
 class BaseCase:
     @staticmethod
     def get_cookie(response: Response, cookie_name):

@@ -3,6 +3,7 @@ from lib.my_requests import MyRequests
 from lib.base_case import BaseCase
 from lib.assertions import Assertions
 
+
 @pytest.mark.smoke
 class TestElectroPuzzleAPIPedals(BaseCase):
     cart = {}
