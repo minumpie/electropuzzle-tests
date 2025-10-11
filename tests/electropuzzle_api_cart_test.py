@@ -1,7 +1,7 @@
 import pytest
-from lib.my_requests import MyRequests
 from lib.base_case import BaseCase
 from lib.assertions import Assertions
+from src.utils.api.api_client import ApiClient
 
 
 @pytest.mark.smoke
@@ -9,7 +9,7 @@ class TestElectroPuzzleAPIPedals(BaseCase):
     cart = {}
 
     def test_get_pedals_list(self):
-        response = MyRequests.get("/pedals")
+        response = ApiClient.request("/pedals", method="GET")
 
         Assertions.assert_code_status(response, 200)
 
@@ -18,7 +18,8 @@ class TestElectroPuzzleAPIPedals(BaseCase):
             "quantity": 2
         }
 
-        response = MyRequests.post("/pedals/2/add-to-cart/", data=data, cookies={"sessionid": cart_setup["sessionid"]})
+        response = ApiClient.request("/pedals/2/add-to-cart/", data=data,
+                                     cookies={"sessionid": cart_setup["sessionid"]})
 
         Assertions.assert_code_status(response, 201)
         Assertions.assert_json_value_by_name(response, "data")
@@ -31,8 +32,9 @@ class TestElectroPuzzleAPIPedals(BaseCase):
             "quantity": 4
         }
 
-        response = MyRequests.patch("/pedals/2/add-to-cart/", data=data,
-                                    cookies={"sessionid": cart_setup["sessionid"]})
+        response = ApiClient.request("/pedals/2/add-to-cart/", data=data,
+                                     cookies={"sessionid": cart_setup["sessionid"]},
+                                     method="PATCH")
 
         Assertions.assert_code_status(response, 201)
         Assertions.assert_json_value_by_name(response, "data")
@@ -41,7 +43,8 @@ class TestElectroPuzzleAPIPedals(BaseCase):
         Assertions.assert_cart_total_correct(response, self.cart)
 
     def test_delete_pedals_cart(self, cart_setup):
-        response = MyRequests.delete("/pedals/2/add-to-cart/", cookies={"sessionid": cart_setup["sessionid"]})
+        response = ApiClient.request("/pedals/2/add-to-cart/", cookies={"sessionid": cart_setup["sessionid"]},
+                                     method="DELETE")
 
         Assertions.assert_code_status(response, 200)
         Assertions.assert_json_value_by_name(response, "data")
