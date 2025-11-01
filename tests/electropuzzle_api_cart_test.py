@@ -1,16 +1,20 @@
 import pytest
 from lib.base_case import BaseCase
 from lib.assertions import Assertions
+from src.utils.api.pedals_api import PedalsAPI
 from src.utils.assertions.assertions import Asserts
 from src.utils.api.api_client import ApiClient
 
 
 @pytest.mark.smoke
+@pytest.mark.api
 class TestElectroPuzzleAPIPedals(BaseCase):
     cart = {}
 
-    def test_get_pedals_list(self):
-        response = ApiClient.request("/pedals", method="GET")
+    def test_get_pedals_list(self, pedals_api):
+        response = pedals_api.get_pedals_list()
+        print('111')
+        print(response)
 
         Assertions.assert_code_status(response, 200)
 

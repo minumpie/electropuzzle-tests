@@ -1,5 +1,6 @@
+import pytest
+
 @pytest.mark.regress
-@pytest.mark.smoke
 @pytest.mark.dante
 @qase.suite("Serp Lookuprate Positive")
 class TestSerpLookupratePositive:
